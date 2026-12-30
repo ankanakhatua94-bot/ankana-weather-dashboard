@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="weather-app">
+    <header class="app-header">
+      <h1>Live Weather Dashboard</h1>
+      <p>Search any city for real-time weather and a 5-day forecast.</p>
+
+      <form id="search-form" class="search-form" autocomplete="off">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Enter city name (e.g., Kolkata, London, Tokyo)"
+          aria-label="City name"
+        />
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+    </header>
+
+    <div id="status-message" class="status-message hidden" role="status" aria-live="polite"></div>
+
+    <section id="weather-content" class="weather-content hidden" aria-label="Weather results">
+      <div class="current-card">
+        <div class="current-main">
+          <div id="current-icon" class="weather-icon-large" aria-hidden="true">☀️</div>
+          <div>
+            <h2 id="city-name">City Name</h2>
+            <p id="weather-desc" class="weather-desc">Clear sky</p>
+          </div>
+        </div>
+        <div class="current-temp-box">
+          <span id="current-temp" class="temp-large">--°C</span>
+          <div class="meta-grid">
+            <span>Humidity: <strong id="humidity">--%</strong></span>
+            <span>Wind: <strong id="wind-speed">-- km/h</strong></span>
+            <span>Feels like: <strong id="feels-like">--°C</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="forecast-title">5-Day Forecast</h3>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
